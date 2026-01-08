@@ -45,6 +45,8 @@ const AuthUsersDashboard: React.FC = () => {
         axios.defaults.headers.common['Authorization'] = `Bearer ${localStorage.getItem('accessToken')}`;
         const response = await axios.get<AuthUsersResponse>('http://localhost:2000/auth/users');
         setAuthUsers(response.data.users);
+        console.log(response);
+        
       } catch (err) {
         setError('Failed to fetch auth users');
         console.error('Error fetching auth users:', err);
